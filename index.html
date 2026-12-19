@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Forest Fire & Sensor Health Monitor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; text-align: center; }
+    h1 { color: #38bdf8; margin-bottom: 5px; }
+    p.sub { color: #94a3b8; margin-top: 0; }
+    .controls { margin: 20px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    button { padding: 12px 18px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .btn-normal { background: #22c55e; color: #052e16; }
+    .btn-fire { background: #ef4444; color: #fff; }
+    .btn-fault { background: #f59e0b; color: #451a03; }
+    .banner { padding: 15px; border-radius: 10px; font-size: 18px; font-weight: bold; max-width: 700px; margin: 0 auto 20px; background: #14532d; color: #86efac; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    .val { font-size: 28px; font-weight: bold; margin: 10px 0; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .ok { background: #166534; color: #bbf7d0; }
+    .warn { background: #991b1b; color: #fecaca; }
+    .dead { background: #92400e; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <h1>🌲 Smart Forest Fire & Sensor Health Monitor</h1>
+  <p class="sub">SDG 15 Prototype — Live IoT Node Simulation (Zone A - Sector 4)</p>
+
+  <div class="controls">
+    <button class="btn-normal" onclick="setMode('normal')">✅ Simulate Normal Forest</button>
+    <button class="btn-fire" onclick="setMode('fire')">🔥 Simulate Forest Fire</button>
+    <button class="btn-fault" onclick="setMode('fault')">⚠️ Simulate Sensor Fault</button>
+  </div>
+
+  <div id="statusBanner" class="banner">SYSTEM STATUS: ALL SENSORS HEALTHY & FOREST SAFE</div>
+
+  <div class="grid">
+    <div class="card">
+      <div>🌡️ Temperature (DHT22)</div>
+      <div id="tempVal" class="val">28.4 °C</div>
+      <span id="tempHealth" class="badge ok">Health: Active (98% Battery)</span>
+    </div>
+    <div class="card">
+      <div>💧 Humidity (DHT22)</div>
+      <div id="humVal" class="val">62 %</div>
+      <span id="humHealth" class="badge ok">Health: Active (Heartbeat OK)</span>
+    </div>
+    <div class="card">
+      <div>💨 Smoke / Gas (MQ-2)</div>
+      <div id="smokeVal" class="val">110 PPM</div>
+      <span id="smokeHealth" class="badge ok">Health: Active (Calibrated)</span>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const banner = document.getElementById('statusBanner');
+      if (mode === 'normal') {
+        banner.style.background = '#14532d'; banner.style.color = '#86efac';
+        banner.innerText = 'SYSTEM STATUS: ALL SENSORS HEALTHY & FOREST SAFE';
+        document.getElementById('tempVal').innerText = '28.4 °C';
+        document.getElementById('humVal').innerText = '62 %';
+        document.getElementById('smokeVal').innerText = '110 PPM';
+        setBadges('ok', 'Health: Active (Heartbeat OK)');
+      } else if (mode === 'fire') {
+        banner.style.background = '#7f1d1d'; banner.style.color = '#fecaca';
+        banner.innerText = '🚨 CRITICAL ALERT: HIGH TEMP & SMOKE DETECTED! SENDING GPS ALERT...';
+        document.getElementById('tempVal').innerText = '67.8 °C';
+        document.getElementById('humVal').innerText = '18 %';
+        document.getElementById('smokeVal').innerText = '890 PPM';
+        setBadges('warn', 'Health: Active — FIRE THRESHOLD EXCEEDED');
+      } else if (mode === 'fault') {
+        banner.style.background = '#78350f'; banner.style.color = '#fde68a';
+        banner.innerText = '⚠️ MAINTENANCE ALERT: MQ-2 SMOKE SENSOR OFFLINE / HEARTBEAT LOST!';
+        document.getElementById('tempVal').innerText = '29.1 °C';
+        document.getElementById('humVal').innerText = '60 %';
+        document.getElementById('smokeVal').innerText = 'ERR / 0 PPM';
+        document.getElementById('tempHealth').className = 'badge ok';
+        document.getElementById('tempHealth').innerText = 'Health: Active (96% Battery)';
+        document.getElementById('humHealth').className = 'badge ok';
+        document.getElementById('humHealth').innerText = 'Health: Active (Heartbeat OK)';
+        document.getElementById('smokeHealth').className = 'badge dead';
+        document.getElementById('smokeHealth').innerText = 'Health: FAULTY — No Signal';
+      }
+    }
+    function setBadges(cls, text) {
+      ['tempHealth', 'humHealth', 'smokeHealth'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = 'badge ' + cls;
+        el.innerText = text;
+      });
+    }
+  </script>
+</body>
+</html>
